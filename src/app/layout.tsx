@@ -9,9 +9,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "NEXAHOME — Real Estate",
+  title: "Roshan Engineering Works — Steel Doors, Windows, Gates & Fabrication",
   description:
-    "Discover modern homes, premium locations and a lifestyle you deserve.",
+    "Custom steel doors, windows, sliding gates, SS handrails, shutters, and roofing crafted by Roshan Engineering Works.",
 };
 
 export default function RootLayout({

@@ -56,12 +56,11 @@ export default function Header({
               <path d="M10.5 15.8V32.5H29.5V15.8" />
             </svg>
             <div className="flex flex-col leading-none">
-              <div className="text-[18px] sm:text-[21px] tracking-[0.06em] text-[#111111]">
-                <span className="font-extrabold">NEXA</span>
-                <span className="font-light text-[#2c2c2c]">HOME</span>
+              <div className="text-[17px] sm:text-[21px] tracking-[0.06em] text-[#111111]">
+                <span className="font-extrabold">ROSHAN</span>
               </div>
-              <span className="text-[7.5px] sm:text-[8.5px] font-medium tracking-[0.28em] text-[#5c5c5c] uppercase mt-[3px]">
-                Real Estate
+              <span className="text-[7px] sm:text-[8.5px] font-medium tracking-[0.22em] text-[#5c5c5c] uppercase mt-[3px]">
+                Engineering Works
               </span>
             </div>
           </a>
@@ -73,34 +72,34 @@ export default function Header({
           className="hidden lg:flex items-center gap-8 xl:gap-10 mt-3.5 px-7 py-2.5 rounded-full bg-white/55 backdrop-blur-md border border-white/70 shadow-[0_4px_20px_-6px_rgba(0,0,0,0.06)] text-[13.5px] font-medium text-[#141414] relative z-50"
         >
           <a
-            href="#properties"
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenProperties("Buy");
-            }}
-            className="hover:text-bronze transition-colors whitespace-nowrap"
-          >
-            Buy
-          </a>
-          <a
-            href="#properties"
-            onClick={(e) => {
-              e.preventDefault();
-              onOpenProperties("Rent");
-            }}
-            className="hover:text-bronze transition-colors whitespace-nowrap"
-          >
-            Rent
-          </a>
-          <a
-            href="#properties"
+            href="#services"
             onClick={(e) => {
               e.preventDefault();
               onOpenProperties("All");
             }}
             className="hover:text-bronze transition-colors whitespace-nowrap"
           >
-            Properties
+            Services
+          </a>
+          <a
+            href="#products"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenProperties("Buy");
+            }}
+            className="hover:text-bronze transition-colors whitespace-nowrap"
+          >
+            Products
+          </a>
+          <a
+            href="#gallery"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenProperties("All");
+            }}
+            className="hover:text-bronze transition-colors whitespace-nowrap"
+          >
+            Gallery
           </a>
           <a
             href="#about"
@@ -196,34 +195,34 @@ export default function Header({
       {mobileMenuOpen && (
         <div className="sm:hidden absolute top-[72px] right-4 z-40 w-56 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl border border-black/5 p-3 flex flex-col gap-1">
           <a
-            href="#properties"
-            onClick={(e) => {
-              e.preventDefault();
-              handleMobileNav(() => onOpenProperties("Buy"));
-            }}
-            className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
-          >
-            Buy
-          </a>
-          <a
-            href="#properties"
-            onClick={(e) => {
-              e.preventDefault();
-              handleMobileNav(() => onOpenProperties("Rent"));
-            }}
-            className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
-          >
-            Rent
-          </a>
-          <a
-            href="#properties"
+            href="#services"
             onClick={(e) => {
               e.preventDefault();
               handleMobileNav(() => onOpenProperties("All"));
             }}
-            className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
+            className="px-4 min-h-[44px] flex items-center rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
           >
-            Properties
+            Services
+          </a>
+          <a
+            href="#products"
+            onClick={(e) => {
+              e.preventDefault();
+              handleMobileNav(() => onOpenProperties("Buy"));
+            }}
+            className="px-4 min-h-[44px] flex items-center rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
+          >
+            Products
+          </a>
+          <a
+            href="#gallery"
+            onClick={(e) => {
+              e.preventDefault();
+              handleMobileNav(() => onOpenProperties("All"));
+            }}
+            className="px-4 min-h-[44px] flex items-center rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
+          >
+            Gallery
           </a>
           <a
             href="#about"
@@ -231,7 +230,7 @@ export default function Header({
               e.preventDefault();
               handleMobileNav(onOpenContact);
             }}
-            className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
+            className="px-4 min-h-[44px] flex items-center rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
           >
             About Us
           </a>
@@ -241,7 +240,7 @@ export default function Header({
               e.preventDefault();
               handleMobileNav(onOpenContact);
             }}
-            className="px-4 py-2.5 rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
+            className="px-4 min-h-[44px] flex items-center rounded-xl text-sm font-medium text-[#1e1e1e] hover:bg-black/5"
           >
             FAQ
           </a>
@@ -249,7 +248,7 @@ export default function Header({
             <button
               type="button"
               onClick={() => handleMobileNav(onOpenContact)}
-              className="w-full py-2.5 rounded-full bg-olive text-white text-sm font-medium"
+              className="w-full min-h-[44px] rounded-full bg-olive text-white text-sm font-medium"
             >
               Contact Us ↗
             </button>

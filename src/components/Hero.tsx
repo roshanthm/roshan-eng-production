@@ -55,10 +55,10 @@ export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
   }, []);
 
   return (
-    <div className="w-full min-h-screen p-1.5 sm:p-2 flex flex-col">
+    <div className="w-full min-h-[100svh] p-1.5 sm:p-2 flex flex-col">
       <section
         id="hero"
-        className="relative w-full flex-1 min-h-[calc(100vh-12px)] sm:min-h-[calc(100vh-16px)] rounded-[14px] sm:rounded-[18px] overflow-hidden bg-[#E8E6E3] shadow-[0_12px_40px_-16px_rgba(0,0,0,0.08)]"
+        className="relative w-full flex-1 min-h-[calc(100svh-12px)] sm:min-h-[calc(100svh-16px)] rounded-[14px] sm:rounded-[18px] overflow-hidden bg-[#E8E6E3] shadow-[0_12px_40px_-16px_rgba(0,0,0,0.08)]"
       >
         {/* Background Crossfade Slideshow */}
         {HERO_SLIDES.map((slide, index) => (
@@ -82,23 +82,22 @@ export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
         />
 
         {/* Hero Main Content */}
-        <div className="relative z-20 flex flex-col justify-end h-[calc(100%-96px)] min-h-[480px] sm:min-h-[540px] px-7 sm:px-14 lg:px-20 pb-12 sm:pb-16 lg:pb-20 pt-10 max-w-2xl">
-          {/* Eyebrow with Hairline Rule */}
-          <div className="flex items-center gap-4 mb-5">
-            <span className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.22em] text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
+        <div className="relative z-20 flex flex-col justify-end h-[calc(100%-96px)] min-h-[440px] sm:min-h-[540px] px-5 sm:px-14 lg:px-20 pb-10 sm:pb-16 lg:pb-20 pt-10 max-w-2xl">
+          {/* Eyebrow Pill (High-Contrast on All Slides) */}
+          <div className="flex items-center gap-3 mb-4 sm:mb-5">
+            <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-[10.5px] sm:text-[11.5px] font-semibold uppercase tracking-[0.2em] text-[#F5E6C8] shadow-sm">
               Roshan Engineering Works
             </span>
-            <span className="w-16 sm:w-20 h-[1px] bg-white/60" />
           </div>
 
           {/* Two-Line Editorial Headline */}
-          <h1 className="text-[42px] sm:text-[58px] lg:text-[68px] font-extrabold leading-[1.06] tracking-[-0.025em] mb-5 drop-shadow-[0_4px_18px_rgba(0,0,0,0.55)]">
+          <h1 className="text-[34px] sm:text-[56px] lg:text-[68px] font-extrabold leading-[1.06] tracking-[-0.025em] mb-4 sm:mb-5 drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
             <span className="block text-white">Precision Steel</span>
             <span className="block text-[#E6D5B8]">Built to Last</span>
           </h1>
 
           {/* Concise Subheadline */}
-          <p className="text-[15px] sm:text-[17px] leading-[1.55] text-white/90 font-normal max-w-[430px] mb-9 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+          <p className="text-[14px] sm:text-[17px] leading-[1.55] text-white/95 font-normal max-w-[430px] mb-7 sm:mb-9 drop-shadow-[0_2px_10px_rgba(0,0,0,0.7)]">
             Custom steel doors, windows, gates, handrails, shutters, and roofing
             crafted for strength and modern living.
           </p>
