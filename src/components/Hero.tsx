@@ -82,7 +82,7 @@ export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
         />
 
         {/* Hero Main Content */}
-        <div className="relative z-20 flex flex-col justify-center h-[calc(100%-96px)] min-h-[480px] sm:min-h-[540px] px-7 sm:px-14 lg:px-20 pb-14 pt-6 max-w-2xl">
+        <div className="relative z-20 flex flex-col justify-end h-[calc(100%-96px)] min-h-[480px] sm:min-h-[540px] px-7 sm:px-14 lg:px-20 pb-12 sm:pb-16 lg:pb-20 pt-10 max-w-2xl">
           {/* Eyebrow with Hairline Rule */}
           <div className="flex items-center gap-4 mb-5">
             <span className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.22em] text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
