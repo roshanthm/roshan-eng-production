@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "./Header";
 import type { PropertyType } from "@/data/properties";
 
@@ -9,13 +9,50 @@ interface HeroProps {
   onOpenContact: () => void;
 }
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85";
-const HERO_FALLBACK =
-  "https://placehold.co/1920x1080/dcd7d0/4a423a?text=Modern+Luxury+Cliffside+Villa";
+const HERO_SLIDES = [
+  {
+    src: "/images/hero/slide-1.jpg",
+    alt: "Modern black slatted steel gate entrance",
+  },
+  {
+    src: "/images/hero/slide-2.jpg",
+    alt: "Contemporary dark metal gate with twilight sky",
+  },
+  {
+    src: "/images/hero/slide-3.jpg",
+    alt: "Modern architectural entrance door with steel frame",
+  },
+  {
+    src: "/images/hero/slide-4.jpg",
+    alt: "Black steel-framed French window",
+  },
+  {
+    src: "/images/hero/slide-5.jpg",
+    alt: "Tall steel-framed windows and metal roofing",
+  },
+  {
+    src: "/images/hero/slide-6.jpg",
+    alt: "Modern steel staircase, handrail, and grill work",
+  },
+  {
+    src: "/images/hero/slide-7.jpg",
+    alt: "Steel truss and roofing sheet fabrication",
+  },
+  {
+    src: "/images/hero/slide-8.jpg",
+    alt: "Ceramic tile roofing with steel truss structure",
+  },
+];
 
 export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
-  const [imgSrc, setImgSrc] = useState(HERO_IMAGE);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <div className="w-full min-h-screen p-1.5 sm:p-2 flex flex-col">
@@ -23,13 +60,17 @@ export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
         id="hero"
         className="relative w-full flex-1 min-h-[calc(100vh-12px)] sm:min-h-[calc(100vh-16px)] rounded-[14px] sm:rounded-[18px] overflow-hidden bg-[#E8E6E3] shadow-[0_12px_40px_-16px_rgba(0,0,0,0.08)]"
       >
-        {/* Background Twilight Architectural Villa Photo */}
-        <img
-          src={imgSrc}
-          onError={() => setImgSrc(HERO_FALLBACK)}
-          alt="Modern luxury cliffside villa with infinity pool at twilight"
-          className="absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-right scale-[1.01]"
-        />
+        {/* Background Crossfade Slideshow */}
+        {HERO_SLIDES.map((slide, index) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            className={`absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-right scale-[1.01] transition-opacity duration-1000 ease-in-out ${
+              index === activeIndex ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
 
         {/* Soft Atmospheric Scrim for Left-Side Text Legibility */}
         <div className="hero-scrim absolute inset-0 pointer-events-none" />
