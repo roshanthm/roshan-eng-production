@@ -19,10 +19,6 @@ const HERO_SLIDES = [
     alt: "Black steel-framed French window",
   },
   {
-    src: "/images/hero/slide-6.jpg",
-    alt: "Modern steel staircase, handrail, and grill work",
-  },
-  {
     src: "/images/hero/unwatermarked_2.png",
     alt: "Roshan Engineering Works custom metalwork",
   },
@@ -54,7 +50,7 @@ export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
+    }, 2500);
     return () => clearInterval(timer);
   }, []);
 
