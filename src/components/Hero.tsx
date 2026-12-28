@@ -82,25 +82,25 @@ export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
         />
 
         {/* Hero Main Content */}
-        <div className="relative z-20 flex flex-col justify-center h-[calc(100%-96px)] min-h-[480px] sm:min-h-[540px] px-7 sm:px-14 lg:px-24 pb-16 pt-6 max-w-2xl">
+        <div className="relative z-20 flex flex-col justify-center h-[calc(100%-96px)] min-h-[480px] sm:min-h-[540px] px-7 sm:px-14 lg:px-20 pb-14 pt-6 max-w-2xl">
           {/* Eyebrow with Hairline Rule */}
           <div className="flex items-center gap-4 mb-5">
-            <span className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.2em] text-[#555552]">
-              More Than Properties
+            <span className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.22em] text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.6)]">
+              Roshan Engineering Works
             </span>
-            <span className="w-16 sm:w-20 h-[1px] bg-[#8E8B86]/70" />
+            <span className="w-16 sm:w-20 h-[1px] bg-white/60" />
           </div>
 
           {/* Two-Line Editorial Headline */}
-          <h1 className="text-[42px] sm:text-[58px] lg:text-[68px] font-extrabold leading-[1.06] tracking-[-0.025em] mb-5">
-            <span className="block text-ink">Find a Place</span>
-            <span className="block text-bronze">to Call Home</span>
+          <h1 className="text-[42px] sm:text-[58px] lg:text-[68px] font-extrabold leading-[1.06] tracking-[-0.025em] mb-5 drop-shadow-[0_4px_18px_rgba(0,0,0,0.55)]">
+            <span className="block text-white">Precision Steel</span>
+            <span className="block text-[#E6D5B8]">Built to Last</span>
           </h1>
 
           {/* Concise Subheadline */}
-          <p className="text-[15px] sm:text-[17px] leading-[1.55] text-[#454442] font-normal max-w-[390px] mb-9">
-            Discover modern homes, premium locations and a lifestyle you
-            deserve.
+          <p className="text-[15px] sm:text-[17px] leading-[1.55] text-white/90 font-normal max-w-[430px] mb-9 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+            Custom steel doors, windows, gates, handrails, shutters, and roofing
+            crafted for strength and modern living.
           </p>
 
           {/* Primary CTA Button */}
@@ -108,10 +108,10 @@ export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
             <button
               type="button"
               onClick={() => onOpenProperties("All")}
-              className="group inline-flex items-center gap-4 bg-olive hover:bg-olive-hover text-white pl-7 pr-2 py-2 rounded-full transition-all duration-300 shadow-[0_12px_28px_-8px_rgba(47,49,36,0.45)] hover:-translate-y-0.5 focus:outline-none cursor-pointer"
+              className="group inline-flex items-center gap-4 bg-olive hover:bg-olive-hover text-white pl-7 pr-2 py-2 rounded-full transition-all duration-300 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.55)] hover:-translate-y-0.5 focus:outline-none cursor-pointer border border-white/15"
             >
               <span className="text-[13.5px] sm:text-[14px] font-medium tracking-wide">
-                Explore Properties
+                Explore Our Work
               </span>
               <span className="w-10 h-10 rounded-full bg-white text-olive flex items-center justify-center shrink-0">
                 <svg
