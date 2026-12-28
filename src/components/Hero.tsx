@@ -19,28 +19,32 @@ const HERO_SLIDES = [
     alt: "Contemporary dark metal gate with twilight sky",
   },
   {
-    src: "/images/hero/slide-3.jpg",
-    alt: "Modern architectural entrance door with steel frame",
-  },
-  {
     src: "/images/hero/slide-4.jpg",
     alt: "Black steel-framed French window",
-  },
-  {
-    src: "/images/hero/slide-5.jpg",
-    alt: "Tall steel-framed windows and metal roofing",
   },
   {
     src: "/images/hero/slide-6.jpg",
     alt: "Modern steel staircase, handrail, and grill work",
   },
   {
-    src: "/images/hero/slide-7.jpg",
-    alt: "Steel truss and roofing sheet fabrication",
+    src: "/images/hero/unwatermarked_2.png",
+    alt: "Roshan Engineering Works custom metalwork",
   },
   {
-    src: "/images/hero/slide-8.jpg",
-    alt: "Ceramic tile roofing with steel truss structure",
+    src: "/images/hero/unwatermarked_3.png",
+    alt: "Roshan Engineering Works fabrication",
+  },
+  {
+    src: "/images/hero/unwatermarked_4.png",
+    alt: "Roshan Engineering Works doors and windows",
+  },
+  {
+    src: "/images/hero/unwatermarked_5.png",
+    alt: "Roshan Engineering Works gates and grills",
+  },
+  {
+    src: "/images/hero/unwatermarked_nn.png",
+    alt: "Roshan Engineering Works steel and roofing",
   },
 ];
 
