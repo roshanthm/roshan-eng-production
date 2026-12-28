@@ -27,18 +27,7 @@ body {
   transform: translate(2.5px, -2.5px);
 }
 
-/* Soft atmospheric fade overlay on the left for crisp headline legibility */
+/* Hero overlay removed for full image clarity */
 .hero-scrim {
-  background:
-    linear-gradient(
-      98deg,
-      rgba(237, 238, 240, 0.55) 0%,
-      rgba(238, 236, 233, 0.28) 26%,
-      rgba(0, 0, 0, 0) 52%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(218, 220, 224, 0.25) 0%,
-      rgba(0, 0, 0, 0) 28%
-    );
+  background: transparent;
 }
