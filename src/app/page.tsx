@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Hero from "@/components/Hero";
+import TrustStatsStrip from "@/components/TrustStatsStrip";
 import PropertiesModal from "@/components/PropertiesModal";
 import ContactModal from "@/components/ContactModal";
 import type { PropertyType } from "@/data/properties";
@@ -24,6 +25,8 @@ export default function HomePage() {
         onOpenProperties={handleOpenProperties}
         onOpenContact={() => setContactOpen(true)}
       />
+
+      <TrustStatsStrip />
 
       <PropertiesModal
         isOpen={propertiesOpen}
