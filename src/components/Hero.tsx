@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type TouchEvent } from "react";
+import { useEffect, useState } from "react";
 import Header from "./Header";
 import type { PropertyType } from "@/data/properties";
 
@@ -13,10 +13,6 @@ const HERO_SLIDES = [
   {
     src: "/images/hero/slide-1.jpg",
     alt: "Modern black slatted steel gate entrance",
-  },
-  {
-    src: "/images/hero/slide-2.jpg",
-    alt: "Contemporary dark metal gate with twilight sky",
   },
   {
     src: "/images/hero/slide-4.jpg",
@@ -43,6 +39,10 @@ const HERO_SLIDES = [
     alt: "Roshan Engineering Works gates and grills",
   },
   {
+    src: "/images/hero/unwatermarked_6.png",
+    alt: "Roshan Engineering Works custom steelwork",
+  },
+  {
     src: "/images/hero/unwatermarked_nn.png",
     alt: "Roshan Engineering Works steel and roofing",
   },
@@ -50,91 +50,31 @@ const HERO_SLIDES = [
 
 export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isTabVisible, setIsTabVisible] = useState(true);
-  const touchStartX = useRef<number | null>(null);
 
-  // Pause auto-slide when browser tab is inactive
   useEffect(() => {
-    const handleVisibilityChange = () => {
-      setIsTabVisible(!document.hidden);
-    };
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () =>
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
-  }, []);
-
-  // Preload the next slide image to prevent blank flashes
-  useEffect(() => {
-    const nextIndex = (activeIndex + 1) % HERO_SLIDES.length;
-    const img = new window.Image();
-    img.src = HERO_SLIDES[nextIndex].src;
-  }, [activeIndex]);
-
-  // Auto-advance every 5 seconds unless paused or tab is hidden
-  useEffect(() => {
-    if (isPaused || !isTabVisible) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [isPaused, isTabVisible]);
-
-  const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: TouchEvent<HTMLElement>) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) {
-        setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
-      } else {
-        setActiveIndex(
-          (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
-        );
-      }
-    }
-    touchStartX.current = null;
-  };
+  }, []);
 
   return (
     <div className="w-full min-h-screen p-1.5 sm:p-2 flex flex-col">
       <section
         id="hero"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
         className="relative w-full flex-1 min-h-[calc(100vh-12px)] sm:min-h-[calc(100vh-16px)] rounded-[14px] sm:rounded-[18px] overflow-hidden bg-[#E8E6E3] shadow-[0_12px_40px_-16px_rgba(0,0,0,0.08)]"
       >
-        {/* Background Crossfade + Ken Burns Slideshow */}
-        {HERO_SLIDES.map((slide, index) => {
-          const isActive = index === activeIndex;
-          return (
-            <img
-              key={slide.src}
-              src={slide.src}
-              alt={slide.alt}
-              className={`absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-right transition-[opacity,transform] ${
-                isActive
-                  ? "opacity-100 scale-[1.06] duration-[1200ms,6000ms] ease-in-out z-0"
-                  : "opacity-0 scale-100 duration-[1200ms,1200ms] ease-in-out z-0"
-              }`}
-            />
-          );
-        })}
-
-        {/* Soft Dark Gradient Overlay for Crisp Headline Readability */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none bg-gradient-to-r from-black/55 via-black/25 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-32 pointer-events-none bg-gradient-to-t from-black/35 to-transparent"
-        />
+        {/* Background Crossfade Slideshow */}
+        {HERO_SLIDES.map((slide, index) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            className={`absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-right scale-[1.01] transition-opacity duration-1000 ease-in-out ${
+              index === activeIndex ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        ))}
 
         {/* Soft Atmospheric Scrim for Left-Side Text Legibility */}
         <div className="hero-scrim absolute inset-0 pointer-events-none" />
@@ -193,32 +133,6 @@ export default function Hero({ onOpenProperties, onOpenContact }: HeroProps) {
               </span>
             </button>
           </div>
-        </div>
-
-        {/* Minimal Glassmorphic Progress Dots */}
-        <div
-          role="tablist"
-          aria-label="Hero slide navigation"
-          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/25 backdrop-blur-md border border-white/15"
-        >
-          {HERO_SLIDES.map((slide, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <button
-                key={slide.src}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-label={`Go to slide ${index + 1}`}
-                onClick={() => setActiveIndex(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "w-6 bg-white"
-                    : "w-1.5 bg-white/45 hover:bg-white/75"
-                }`}
-              />
-            );
-          })}
         </div>
       </section>
     </div>
