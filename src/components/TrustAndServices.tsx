@@ -23,8 +23,7 @@ const SERVICES = [
     title: "Gates, Grills & Handrails",
     description:
       "Smooth-gliding gates, protective window grills, and durable stainless steel or iron handrails for homes and commercial spaces.",
-    image:
-      "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?auto=format&fit=crop&w=700&q=80",
+    image: "/images/services/gates-grills.jpg",
     tags: [
       "Sliding Gates",
       "Open & Mini Gates",
@@ -38,8 +37,7 @@ const SERVICES = [
     title: "Shutters & Roofing Works",
     description:
       "Heavy-duty rolling shutters for shops and weatherproof roofing structures built to handle Kerala's climate.",
-    image:
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=700&q=80",
+    image: "/images/services/shutters-roofing.jpg",
     tags: [
       "Hole Lath & Gear Shutters",
       "Centre Lock Shutters",
@@ -52,8 +50,7 @@ const SERVICES = [
     title: "Custom Welding & Fabrication",
     description:
       "Precision pipe bending, custom steel furniture, and industrial-grade welding crafted to your exact measurements.",
-    image:
-      "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=80",
+    image: "/images/services/welding-fabrication.jpg",
     tags: [
       "Pipe Bending",
       "Pipe Welding",
@@ -67,8 +64,7 @@ const SERVICES = [
     title: "Ladders, Tank Stands & Cages",
     description:
       "Heavy-load water tank stands, sturdy ladders, and ventilated custom cages built for everyday durability.",
-    image:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=700&q=80",
+    image: "/images/services/ladders-cages.jpg",
     tags: [
       "Ladder Works",
       "Water Tank Stands",
@@ -353,7 +349,7 @@ export default function TrustAndServices() {
               style={{ transitionDelay: "160ms" }}
             >
               <div className="stat-value">
-                <CountUpStat target={5} suffix="+" started={statsVisible} />
+                <CountUpStat target={20} suffix="+" started={statsVisible} />
               </div>
               <div className="stat-label">Core Service Categories</div>
             </div>
@@ -515,18 +511,11 @@ export default function TrustAndServices() {
                     </div>
                     <div className="card-label">Description</div>
                     <p className="card-desc">{service.description}</p>
-                    <div className="card-stats">
-                      {service.tags.slice(0, 3).map((tag, tagIdx) => (
-                        <div key={tag} className="stat">
-                          <span>
-                            {tagIdx === 0
-                              ? "Specialty"
-                              : tagIdx === 1
-                                ? "Option"
-                                : "Finish"}
-                          </span>
-                          <strong>{tag}</strong>
-                        </div>
+                    <div className="card-tags">
+                      {service.tags.map((tag) => (
+                        <span key={tag} className="card-tag">
+                          {tag}
+                        </span>
                       ))}
                     </div>
                     <div className="card-footer">

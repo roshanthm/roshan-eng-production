@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Hero from "@/components/Hero";
 import TrustAndServices from "@/components/TrustAndServices";
+import FeaturedWork from "@/components/FeaturedWork";
+import QualityHeritage from "@/components/QualityHeritage";
 import PropertiesModal from "@/components/PropertiesModal";
 import ContactModal from "@/components/ContactModal";
 import type { PropertyType } from "@/data/properties";
@@ -27,6 +29,10 @@ export default function HomePage() {
       />
 
       <TrustAndServices />
+
+      <FeaturedWork />
+
+      <QualityHeritage />
 
       <PropertiesModal
         isOpen={propertiesOpen}
