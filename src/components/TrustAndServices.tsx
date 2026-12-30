@@ -122,8 +122,15 @@ export default function TrustAndServices() {
   const [statsVisible, setStatsVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(2);
   const [isDragging, setIsDragging] = useState(false);
+  const [dragDelta, setDragDelta] = useState(0);
   const isHoveredRef = useRef(false);
   const dragStartXRef = useRef<number | null>(null);
+  const wheelLockRef = useRef(false);
+  const prevActiveRef = useRef(activeIndex);
+
+  useEffect(() => {
+    prevActiveRef.current = activeIndex;
+  }, [activeIndex]);
 
   // Scroll-reveal entrance animation (runs once per element)
   useEffect(() => {
@@ -209,23 +216,61 @@ export default function TrustAndServices() {
   }, [isDragging]);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
     dragStartXRef.current = e.clientX;
+    setDragDelta(0);
     setIsDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging || dragStartXRef.current === null) return;
+    const delta = e.clientX - dragStartXRef.current;
+    const threshold = viewportWidth < 640 ? 110 : 180;
+    if (delta <= -threshold) {
+      setActiveIndex((prev) => (prev + 1) % SERVICES.length);
+      dragStartXRef.current = e.clientX;
+      setDragDelta(0);
+    } else if (delta >= threshold) {
+      setActiveIndex((prev) => (prev - 1 + SERVICES.length) % SERVICES.length);
+      dragStartXRef.current = e.clientX;
+      setDragDelta(0);
+    } else {
+      setDragDelta(delta);
+    }
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
     if (dragStartXRef.current !== null) {
       const delta = e.clientX - dragStartXRef.current;
-      if (Math.abs(delta) > 40) {
-        setActiveIndex((prev) =>
-          delta < 0
-            ? (prev + 1) % SERVICES.length
-            : (prev - 1 + SERVICES.length) % SERVICES.length
-        );
+      if (delta < -40) {
+        setActiveIndex((prev) => (prev + 1) % SERVICES.length);
+      } else if (delta > 40) {
+        setActiveIndex((prev) => (prev - 1 + SERVICES.length) % SERVICES.length);
       }
     }
     dragStartXRef.current = null;
+    setDragDelta(0);
     setIsDragging(false);
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 20) {
+      return;
+    }
+    if (wheelLockRef.current) return;
+    wheelLockRef.current = true;
+    setActiveIndex((prev) =>
+      e.deltaX > 0
+        ? (prev + 1) % SERVICES.length
+        : (prev - 1 + SERVICES.length) % SERVICES.length
+    );
+    setTimeout(() => {
+      wheelLockRef.current = false;
+    }, 320);
   };
 
   return (
@@ -364,7 +409,10 @@ export default function TrustAndServices() {
             className={`carousel-stage${isDragging ? " is-dragging" : ""}`}
             aria-label="Stacked Card Carousel"
             onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onWheel={handleWheel}
             onTouchStart={() => {
               isTouchingRef.current = true;
             }}
@@ -377,41 +425,45 @@ export default function TrustAndServices() {
               let offset = idx - activeIndex;
               if (offset > total / 2) offset -= total;
               if (offset < -total / 2) offset += total;
-              const abs = Math.abs(offset);
 
               const isMobile = viewportWidth < 640;
               const isTablet = viewportWidth >= 640 && viewportWidth < 1024;
               const stepX = isMobile ? 140 : isTablet ? 220 : 295;
               const stepX2 = isMobile ? 240 : isTablet ? 380 : 540;
 
+              const liveOffset = offset + dragDelta / stepX;
+              const abs = Math.abs(liveOffset);
+
               let x = 0;
               let scale = 1;
               let opacity = 1;
               let dim = 0;
-              let zIndex = 10 - abs;
+              const zIndex = Math.round(20 - abs * 5);
 
-              if (offset === 0) {
-                x = 0;
-                scale = 1;
+              if (abs <= 1) {
+                x = liveOffset * stepX;
+                scale = 1 - abs * 0.14;
                 opacity = 1;
-                dim = 0;
-                zIndex = 20;
-              } else if (abs === 1) {
-                x = offset * stepX;
-                scale = 0.86;
-                opacity = 1;
-                dim = 0.14;
-              } else if (abs === 2) {
-                x = Math.sign(offset) * stepX2;
-                scale = 0.73;
-                opacity = 0.92;
-                dim = 0.28;
+                dim = abs * 0.14;
+              } else if (abs <= 2) {
+                const t = abs - 1;
+                x = Math.sign(liveOffset) * (stepX + t * (stepX2 - stepX));
+                scale = 0.86 - t * 0.13;
+                opacity = 1 - t * 0.08;
+                dim = 0.14 + t * 0.14;
               } else {
-                x = Math.sign(offset) * (stepX2 + 160);
-                scale = 0.6;
-                opacity = 0;
-                dim = 0.4;
+                const t = Math.min(abs - 2, 1);
+                x = Math.sign(liveOffset) * (stepX2 + t * 160);
+                scale = 0.73 - t * 0.13;
+                opacity = Math.max(0, 0.92 - t * 0.92);
+                dim = 0.28 + t * 0.12;
               }
+
+              const prevTotal = SERVICES.length;
+              let prevOffset = idx - prevActiveRef.current;
+              if (prevOffset > prevTotal / 2) prevOffset -= prevTotal;
+              if (prevOffset < -prevTotal / 2) prevOffset += prevTotal;
+              const wrappedAround = Math.abs(offset - prevOffset) > 2;
 
               return (
                 <article
@@ -422,9 +474,11 @@ export default function TrustAndServices() {
                       transform: `translateX(${x}px) scale(${scale})`,
                       opacity,
                       zIndex,
+                      transition:
+                        isDragging || wrappedAround ? "none" : undefined,
                       "--dim": dim,
                       boxShadow:
-                        offset === 0
+                        Math.abs(liveOffset) < 0.4
                           ? "0 32px 70px rgba(0, 0, 0, 0.28)"
                           : "0 18px 40px rgba(0, 0, 0, 0.16)",
                     } as React.CSSProperties
