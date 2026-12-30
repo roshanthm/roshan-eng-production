@@ -78,8 +78,48 @@ const SERVICES = [
   },
 ];
 
+function CountUpStat({
+  target,
+  suffix = "",
+  started,
+}: {
+  target: number;
+  suffix?: string;
+  started: boolean;
+}) {
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!started) return;
+    let rafId = 0;
+    const duration = 1400;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setVal(Math.round(target * eased));
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [started, target]);
+
+  return (
+    <>
+      {val}
+      {suffix}
+    </>
+  );
+}
+
 export default function TrustAndServices() {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const [statsVisible, setStatsVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(2);
   const [isDragging, setIsDragging] = useState(false);
   const isHoveredRef = useRef(false);
@@ -109,6 +149,27 @@ export default function TrustAndServices() {
     );
 
     targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Trigger count-up animation when stats grid enters viewport
+  useEffect(() => {
+    const el = statsRef.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      setStatsVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setStatsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
@@ -232,26 +293,32 @@ export default function TrustAndServices() {
             </div>
           </div>
 
-          <div className="stats-grid">
+          <div className="stats-grid" ref={statsRef}>
             <div
               className="stat-card reveal-on-scroll"
               style={{ transitionDelay: "80ms" }}
             >
-              <div className="stat-value">200+</div>
+              <div className="stat-value">
+                <CountUpStat target={200} suffix="+" started={statsVisible} />
+              </div>
               <div className="stat-label">Works Successfully Completed</div>
             </div>
             <div
               className="stat-card reveal-on-scroll"
               style={{ transitionDelay: "160ms" }}
             >
-              <div className="stat-value">5+</div>
+              <div className="stat-value">
+                <CountUpStat target={5} suffix="+" started={statsVisible} />
+              </div>
               <div className="stat-label">Core Service Categories</div>
             </div>
             <div
               className="stat-card reveal-on-scroll"
               style={{ transitionDelay: "240ms" }}
             >
-              <div className="stat-value">100%</div>
+              <div className="stat-value">
+                <CountUpStat target={100} suffix="%" started={statsVisible} />
+              </div>
               <div className="stat-label">
                 Custom-Fitted to Site Measurements
               </div>
